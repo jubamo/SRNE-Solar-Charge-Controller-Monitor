@@ -225,7 +225,7 @@ def run():
     while True:
         try:
             # Read 35 registers from the controller starting at address 0x0100 (Decimal 256) until 0x0122 (Decimal 290)
-            response = modbus.read_holding_registers(256, 35, unit=1)
+            response = modbus.read_holding_registers(256, 35, slave=1)
             if(JSON_OR_TEXT == "TEXT"):
                 printDataText(response)
             else:
