@@ -14,7 +14,7 @@
 import atexit
 import time
 import json
-from pymodbus.client.sync import ModbusSerialClient as ModbusClient
+from pymodbus.client import ModbusSerialClient as ModbusClient
 from paho.mqtt import client as mqtt_client
 
 DELAY_BETWEEN_REQUESTS = 3        # Number of seconds to wait in between requests to the charge controller.
@@ -61,20 +61,20 @@ faultCodes = [
 
 # Create ModbusClient instance and connect
 # MAX3232 Breakout board connects to the raspberry pi serial pins and to the charge controller RS232 port. See pictures for details.
-modbus = ModbusClient(method='rtu', port='/dev/ttyS0', baudrate=9600, stopbits = 1, bytesize = 8, parity = 'N', timeout = 5, unit = 1) 
+modbus = ModbusClient(method='rtu', port='/dev/ttyUSB0', baudrate=9600, stopbits = 1, bytesize = 8, parity = 'N', timeout = 5, unit = 1) 
 a = modbus.connect()
 
 # Used to reconnect on controller timeout.
 def reconnectModbus():
     global a
     global modbus
-    modbus = ModbusClient(method='rtu', port='/dev/ttyS0', baudrate=9600, stopbits = 1, bytesize = 8, parity = 'N', timeout = 5, unit = 1) 
+    modbus = ModbusClient(method='rtu', port='/dev/ttyUSB0', baudrate=9600, stopbits = 1, bytesize = 8, parity = 'N', timeout = 5, unit = 1) 
     a = modbus.connect()
 
     # Retry connection to charge controller if it fails.
     while(not a):
-        print("Failed to connect to the Charge Controller, retrying in 5 seconds...")
-        time.sleep(5)
+        print("Failed to connect to the Charge Controller, retrying in 3 seconds...")
+        time.sleep(3)
         a = modbus.connect()
 
 # Connect to the MQTT Broker.
